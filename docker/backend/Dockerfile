@@ -14,6 +14,9 @@ COPY crates/backend/Cargo.toml crates/backend/Cargo.toml
 RUN mkdir -p crates/ssg/src && \
     printf '[package]\nname = "blog-ssg"\nversion = "0.1.0"\nedition = "2021"\n\n[[bin]]\nname = "blog"\npath = "src/main.rs"\n' > crates/ssg/Cargo.toml && \
     echo 'fn main() {}' > crates/ssg/src/main.rs && \
+    mkdir -p crates/admin/src && \
+    printf '[package]\nname = "blog-admin-stub"\nversion = "0.1.0"\nedition = "2021"\n' > crates/admin/Cargo.toml && \
+    echo 'fn main() {}' > crates/admin/src/main.rs && \
     mkdir -p crates/backend/src && \
     echo 'fn main() {}' > crates/backend/src/main.rs
 

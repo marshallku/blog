@@ -1,0 +1,72 @@
+name: Deploy admin
+
+on:
+    push:
+        branches:
+            - master
+        paths:
+            - crates/admin/**
+            - docker/admin/**
+            - Cargo.toml
+            - Cargo.lock
+            - .github/workflows/deploy-admin.yml
+    workflow_dispatch:
+
+concurrency: ${{ github.workflow }}-${{ github.ref }}
+
+env:
+    REGISTRY: ghcr.io
+    IMAGE_NAME: marshallku/blog-admin
+
+jobs:
+    push-image:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Checkout
+              uses: actions/checkout@v4
+
+            - name: Set up QEMU
+              uses: docker/setup-qemu-action@v3
+
+            - name: Set up Docker Buildx
+              uses: docker/setup-buildx-action@v3
+
+            - name: Log in to the Container registry
+              uses: docker/login-action@v3
+              with:
+                  registry: ${{ env.REGISTRY }}
+                  username: ${{ github.actor }}
+                  password: ${{ secrets.GH_PACKAGE_TOKEN }}
+
+            - name: Docker meta
+              id: meta
+              uses: docker/metadata-action@v5
+              with:
+                  images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
+                  tags: |
+                      type=raw,value=latest,enable={{is_default_branch}}
+                      type=sha,prefix=,format=long
+                      type=ref,event=branch
+                      type=ref,event=pr
+
+            - name: Build and push Docker image
+              uses: docker/build-push-action@v6
+              with:
+                  context: .
+                  file: docker/admin/Dockerfile
+                  push: true
+                  tags: ${{ steps.meta.outputs.tags }}
+                  labels: ${{ steps.meta.outputs.labels }}
+                  cache-from: type=gha,scope=admin
+                  cache-to: type=gha,mode=max,scope=admin
+    # The cluster runs the image pinned in manifest kubernetes/apps/blog-admin/values.yaml;
+    # bump that tag to the commit sha pushed here to roll it out.
+    send-notification:
+        needs: [push-image]
+        if: ${{ failure() }}
+        uses: marshallku/actions/.github/workflows/send-notification.yml@master
+        with:
+            failed: ${{ contains(join(needs.*.result, ','), 'failure') }}
+            message: "CI job failed - push"
+        secrets:
+            url: ${{ secrets.DISCORD_WEBHOOK_URI }}

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ko">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="robots" content="noindex, nofollow" />
+        <title>Blog Admin</title>
+        <link rel="stylesheet" href="/app.css" />
+        <script src="/app.js" defer></script>
+    </head>
+    <body>
+        <header class="bar">
+            <h1>댓글 관리</h1>
+            <div class="bar__account" id="account" hidden>
+                <span id="account-name"></span>
+                <button type="button" class="ghost" id="sign-out">로그아웃</button>
+            </div>
+        </header>
+
+        <main>
+            <form class="login" id="login" hidden>
+                <label>
+                    아이디
+                    <input name="name" autocomplete="username" required />
+                </label>
+                <label>
+                    비밀번호
+                    <input name="password" type="password" autocomplete="current-password" required />
+                </label>
+                <button type="submit">로그인</button>
+                <p class="error" id="login-error" role="alert"></p>
+            </form>
+
+            <section id="board" hidden>
+                <div class="toolbar">
+                    <div class="tabs" role="tablist">
+                        <button type="button" role="tab" data-filter="pending" aria-selected="true">답글 필요</button>
+                        <button type="button" role="tab" data-filter="all" aria-selected="false">전체</button>
+                    </div>
+                    <label class="toolbar__limit">
+                        최근
+                        <select id="limit">
+                            <option value="50">50</option>
+                            <option value="100" selected>100</option>
+                            <option value="300">300</option>
+                            <option value="500">500</option>
+                        </select>
+                        개
+                    </label>
+                    <button type="button" class="ghost" id="refresh">새로고침</button>
+                </div>
+                <p class="error" id="board-error" role="alert"></p>
+                <p class="empty" id="empty" hidden>표시할 댓글이 없습니다.</p>
+                <ol class="threads" id="threads"></ol>
+            </section>
+        </main>
+    </body>
+</html>

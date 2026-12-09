@@ -391,6 +391,22 @@ dependencies = [
 ]
 
 [[package]]
+name = "blog-admin"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "axum 0.7.9",
+ "cookie",
+ "reqwest",
+ "serde",
+ "serde_json",
+ "time",
+ "tokio",
+ "tracing",
+ "tracing-subscriber",
+]
+
+[[package]]
 name = "blog-backend"
 version = "0.1.0"
 dependencies = [

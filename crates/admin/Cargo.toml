@@ -1,0 +1,21 @@
+[package]
+name = "blog-admin"
+version.workspace = true
+edition.workspace = true
+description = "Tailnet-only comment moderation UI in front of the blog API"
+
+[[bin]]
+name = "blog-admin"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = { workspace = true }
+axum = { workspace = true }
+cookie = { workspace = true }
+reqwest = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+time = { workspace = true }
+tokio = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
