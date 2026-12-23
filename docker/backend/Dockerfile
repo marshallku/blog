@@ -32,7 +32,7 @@ FROM base AS builder
 COPY crates/backend/src crates/backend/src
 RUN cargo build -p blog-backend --release
 
-FROM alpine:3.20.2
+FROM alpine:3.24
 
 WORKDIR /usr/local/bin
 

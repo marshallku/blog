@@ -31,7 +31,7 @@ COPY crates/admin/src crates/admin/src
 COPY crates/admin/assets crates/admin/assets
 RUN cargo build -p blog-admin --release
 
-FROM alpine:3.20.2
+FROM alpine:3.24
 
 COPY --from=builder /usr/src/app/target/release/blog-admin /usr/local/bin/blog-admin
 
